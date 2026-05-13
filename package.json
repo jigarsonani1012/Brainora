@@ -1,0 +1,14 @@
+{
+  "name": "brainora",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev:web": "npm run dev --prefix web",
+    "dev:server": "npm run dev --prefix server",
+    "build:web": "npm run build --prefix web",
+    "lint:web": "npm run lint --prefix web",
+    "prisma:generate": "npm run prisma:generate --prefix server",
+    "prisma:push": "npm run prisma:push --prefix server",
+    "prisma:seed": "npm run prisma:seed --prefix server"
+  }
+}

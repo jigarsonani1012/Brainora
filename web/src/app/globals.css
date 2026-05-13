@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eff4ff;
+  --card: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.9));
+  --foreground: #0f172a;
+  --muted: #64748b;
+  --border: rgba(15, 23, 42, 0.08);
+  --shell-panel: rgba(255, 255, 255, 0.72);
+  --shell-card: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(241, 245, 249, 0.92));
+  --shell-soft: rgba(255, 255, 255, 0.72);
+  --shell-text: #0f172a;
+  --shell-muted: #64748b;
+  --shell-border: rgba(15, 23, 42, 0.08);
+  --shell-shadow: rgba(15, 23, 42, 0.12);
+}
+
+.dark {
+  --background: #0b0f19;
+  --card: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(8, 12, 23, 0.95));
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.08);
+  --shell-panel: rgba(255, 255, 255, 0.03);
+  --shell-card: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(8, 12, 23, 0.95));
+  --shell-soft: rgba(255, 255, 255, 0.05);
+  --shell-text: #f8fafc;
+  --shell-muted: #94a3b8;
+  --shell-border: rgba(255, 255, 255, 0.08);
+  --shell-shadow: rgba(3, 7, 18, 0.45);
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-space);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(34, 211, 238, 0.1), transparent 20%),
+    radial-gradient(circle at top right, rgba(168, 85, 247, 0.1), transparent 24%),
+    var(--background);
+  color: var(--foreground);
+  transition: background 220ms ease, color 220ms ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.18;
+}
+
+.light body::before {
+  background:
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  opacity: 0.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.35);
+  color: white;
+}
